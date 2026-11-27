@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://usatye-hvostatye.layero.app'), // <--- Добавили для корректных превью
   title: "Усатые-хвостатые | Взять собаку из приюта «Печатники» в Москве",
   description: "Помогите собакам из приюта в Москве найти новый дом. Собаки в добрые руки: привиты, стерилизованы, здоровы. Посмотрите анкеты и заберите друга!",
   keywords: ["взять собаку из приюта", "собаки в добрые руки", "собаки в дар", "пристройство собак Москва", "отдам собаку в хорошие руки"],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "Усатые-хвостатые",
     images: [
       {
-        url: "/logo.png", // Показываем ваш логотип при репосте ссылки
+        url: "/logo.png",
         width: 800,
         height: 800,
       },
@@ -32,16 +32,16 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     type: "website",
   },
-    verification: {
+  verification: {
     yandex: "4eed36ecb647b575",
     google: "Zg2oF9yslZ6Gp_AvdWkiQqwN6JANKSjUSxHr6QIor2w"
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="en"
+      lang="ru"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
