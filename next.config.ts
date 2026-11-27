@@ -12,11 +12,25 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'ik.imagekit.io', // Разрешаем ImageKit (на будущее)
+        hostname: 'ik.imagekit.io', // Разрешаем ImageKit
         port: '',
         pathname: '/**',
       },
     ],
+  },
+  // Попытка перебить запрет индексации от Layero:
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'index, follow',
+          },
+        ],
+      },
+    ];
   },
 };
 
